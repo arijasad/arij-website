@@ -913,7 +913,12 @@
 .form-extra { margin: 20px 0; padding: 16px; border: 1px solid #d6ccba; border-radius: 10px; }
 .form-extra summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
 .form-extra .form-grid { margin-top: 16px; }
-</style>
+    .enquiry-status { margin:20px 0 12px; padding:14px 16px; border:1px solid var(--border); border-radius:10px; background:var(--cream); }
+    .enquiry-status[data-state="error"] { border-color:#9c372b; color:#70271f; }
+    .enquiry-backup { margin:14px 0; }
+    .form-actions button:disabled { cursor:wait; opacity:.65; }
+    #copy-enquiry[hidden], .enquiry-status[hidden] { display:none; }
+  </style>
   <link rel="icon" href="/favicon.ico?v=dd9f0d4a0c" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" href="/plume-favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/plume-favicon-64.png" type="image/png" sizes="64x64">
@@ -1074,8 +1079,8 @@
           </h2>
 
           <p>
-            Complete the details below and press Send enquiry. Your message
-            will be delivered directly to my tuition inbox.
+            Complete the details below and press Send enquiry. Wait for the
+            confirmation before closing the page. You can also email me directly.
           </p>
         </div>
 
@@ -1092,6 +1097,8 @@
               action="https://formsubmit.co/arijasadmaths@gmail.com"
               method="POST"
               accept-charset="UTF-8"
+              data-enquiry-endpoint="https://formsubmit.co/ajax/arijasadmaths@gmail.com"
+              data-enquiry-mode="legacy"
             >
               <input type="hidden" name="_subject" value="New tuition enquiry from maths.arijasad.com">
               <input type="hidden" name="_next" value="https://maths.arijasad.com/thank-you.html">
@@ -1275,6 +1282,8 @@
                     placeholder="Include the date where known"
                   >
                 </div></div></details>
+              <p id="enquiry-status" class="enquiry-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+              <p class="enquiry-backup">You can also <a id="enquiry-email-fallback" href="mailto:arijasadmaths@gmail.com?subject=Tuition%20enquiry">email your enquiry directly</a>.</p>
               <div class="form-actions">
                 <button
                   class="button button-primary"
@@ -1291,6 +1300,8 @@
                   Copy email address
                 </button>
               </div>
+
+              <button class="button button-secondary" id="copy-enquiry" type="button" hidden>Copy enquiry</button>
 
               <div
                 class="copy-status"
@@ -1630,6 +1641,6 @@
     </div>
   </footer>
   <script src="site.js?v=20261109-advice" defer></script>
+  <script src="enquiry-form.js?v=20261202-resilience" defer></script>
 </body>
 </html>
-
