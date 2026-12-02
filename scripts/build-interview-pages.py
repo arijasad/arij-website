@@ -18,7 +18,8 @@ BASE = 'https://maths.arijasad.com/'
 CHECKED = '18 November 2026'
 CTA = 'Enquire now'
 CAM_CONTACT = 'contact.html?service=Cambridge%20mathematics%20interview%20preparation#enquiry-form'
-OX_CONTACT = 'contact.html?service=Other%20mathematics%20support#enquiry-form'
+OX_CONTACT = 'contact.html?service=Oxford%20mathematics%20interview%20preparation#enquiry-form'
+ENG_CONTACT = 'contact.html?service=Engineering%20interview%20preparation#enquiry-form'
 CENTRAL = 'https://www.undergraduate.study.cam.ac.uk/apply/after/cambridge-interviews'
 OX = 'https://www.ox.ac.uk/admissions/undergraduate/applying/guide-for-applicants/interviews'
 OX_MATHS = 'https://www.maths.ox.ac.uk/study-here/undergraduate-study/interviews'
@@ -149,7 +150,7 @@ def engineering():
 {resource('https://i-want-to-study-engineering.org/','I Want to Study Engineering','Maths, physics and engineering problems with hints. Try a problem independently before using the help.','University of Cambridge Department of Engineering and the project team.')}
 {resource('https://isaacscience.org/physics','Isaac Science Physics','Use targeted physics problems to strengthen an area you find difficult, then practise explaining the reasoning aloud.','Isaac Science team.')}
 </ul><p class="small muted">For admissions-test practice and wider application advice: <a href="esat-paper-archive.html">ESAT papers</a> · <a href="cambridge-engineering-application-guide.html">Cambridge Engineering</a> · <a href="oxford-engineering-application-guide.html">Oxford Engineering Science</a>.</p></div></section>
-<section class="resource-section interview-section" id="contact"><div class="container"><div class="resource-cta"><div><h2>Practise the mathematical side.</h2><p>For a mock interview focused on mathematical problem solving, get in touch. We can work on where you get stuck, how you use hints and how clearly you explain an idea.</p></div>{link(OX_CONTACT,CTA,'resource-button')}</div></div></section>
+<section class="resource-section interview-section" id="contact"><div class="container"><div class="resource-cta"><div><h2>Practise the mathematical side.</h2><p>For a mock interview focused on mathematical problem solving, get in touch. We can work on where you get stuck, how you use hints and how clearly you explain an idea.</p></div>{link(ENG_CONTACT,CTA,'resource-button')}</div></div></section>
 </main>'''
 
 PAGES = {
@@ -209,3 +210,4 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--preview', help='Optional standalone HTML preview output path')
     build(parser.parse_args().preview)
+
