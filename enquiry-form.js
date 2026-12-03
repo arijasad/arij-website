@@ -7,11 +7,13 @@
   const copyStatus = document.querySelector("#copy-status");
   if (!form || !status || !emailLink) return;
   const submit = form.querySelector('button[type="submit"]');
+  if (!submit) return;
   const next = form.querySelector('[name="_next"]');
   const pendingKey = "arij_maths_pending_enquiry_v2";
   const timeoutMs = 15000;
   let sending = false;
   let submitted = false;
+  let unavailable = false;
   let retryId = "";
   let previousPayload = "";
   const fields = [
@@ -57,12 +59,20 @@
   });
   // Block duplicate submits before the existing analytics listener changes its return reference.
   form.addEventListener("submit", (event) => {
-    if (sending || submitted) {
+    if (sending || submitted || unavailable) {
       event.preventDefault();
       event.stopPropagation();
     }
   });
-  if (typeof window.fetch !== "function") return;
+  if (typeof window.fetch !== "function" ||
+      (form.dataset.enquiryMode === "stored" && typeof window.crypto?.randomUUID !== "function")) {
+    if (form.dataset.enquiryMode === "stored") {
+      unavailable = true;
+      submit.disabled = true;
+      show("Please use the direct email option below to send your enquiry from this browser.", "error");
+    }
+    return;
+  }
 
   // This script follows site.js. Its document listener retains the existing confirmation reference.
   document.addEventListener("submit", async (event) => {
@@ -125,7 +135,9 @@
       await Promise.race([request, deadline]);
       submitted = true;
       submit.textContent = "Enquiry submitted";
-      show("Your enquiry has been submitted. I will reply by email.", "success");
+      show(form.dataset.enquiryMode === "stored"
+        ? "Your enquiry has been saved. I will reply by email."
+        : "Your enquiry has been submitted. I will reply by email.", "success");
       try { window.location.assign(returnUrl); } catch (_) { /* Keep the confirmed success message visible. */ }
     } catch (_) {
       clearPending();
@@ -140,4 +152,6 @@
       if (!submitted) submit.disabled = false;
     }
   });
+  submit.disabled = false;
 })();
+

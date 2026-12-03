@@ -179,10 +179,47 @@ export function createWorker({ send = (...args) => fetch(...args), now = () => D
     return difference === 0;
   }
 
+  function isOwner(request, env) {
+    const email = (request.headers.get('oai-authenticated-user-email') || '').toLowerCase();
+    return !!request.headers.get('oai-authenticated-user-id') &&
+      (env.OWNER_EMAILS || '').toLowerCase().split(',').map(value => value.trim()).includes(email);
+  }
+
+  async function mcp(request, env) {
+    let input;
+    try { input = await readBody(request); } catch (_) { return reply({ error: 'Invalid request' }, 400); }
+    const result = value => reply({ jsonrpc: '2.0', id: input.id ?? null, result: value });
+    const failure = (code, message) => reply({ jsonrpc: '2.0', id: input.id ?? null, error: { code, message } });
+    if (input.method === 'server/discover') return result({ supportedVersions: ['2026-07-28'], capabilities: { tools: {} } });
+    if (input.method === 'tools/list') return result({ tools: [
+      { name: 'enquiry_health', description: 'Owner only: count saved tuition enquiries by email-notification state. Contains no enquiry contents.', inputSchema: { type: 'object', properties: {}, additionalProperties: false }, annotations: { readOnlyHint: true, openWorldHint: false } },
+      { name: 'list_enquiries', description: 'Owner only: read the 20 most recent saved website enquiries, including contact details and notification state.', inputSchema: { type: 'object', properties: {}, additionalProperties: false }, annotations: { readOnlyHint: true, openWorldHint: false } },
+      { name: 'retry_enquiry_alerts', description: 'Owner only: retry due notification emails to the fixed tuition inbox and remove form copies whose 365-day retention has expired. Enquiries remain saved if emailing fails.', inputSchema: { type: 'object', properties: {}, additionalProperties: false }, annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: true } }
+    ] });
+    if (input.method !== 'tools/call') return failure(-32601, 'Method not found');
+    if (!isOwner(request, env)) return failure(-32001, 'Owner authentication required');
+    if (Object.keys(input.params?.arguments || {}).length) return failure(-32602, 'This tool takes no arguments');
+    try {
+      let data;
+      if (input.params?.name === 'enquiry_health') {
+        data = await env.DB.prepare('SELECT notification_status AS status, COUNT(*) AS count FROM enquiries GROUP BY notification_status').all();
+      } else if (input.params?.name === 'list_enquiries') {
+        const rows = await env.DB.prepare('SELECT id, created_at, details_json, notification_status, last_error FROM enquiries ORDER BY created_at DESC LIMIT 20').all();
+        data = rows.results.map(row => ({ id: row.id, created_at: row.created_at, details: JSON.parse(row.details_json), notification_status: row.notification_status, last_error: row.last_error }));
+      } else if (input.params?.name === 'retry_enquiry_alerts') {
+        await maintain(env);
+        data = { completed: true };
+      } else return failure(-32601, 'Tool not found');
+      return result({ content: [{ type: 'text', text: JSON.stringify(data) }] });
+    } catch (_) { return result({ isError: true, content: [{ type: 'text', text: 'The operation could not be completed. Saved enquiries remain in the database.' }] }); }
+  }
+
   return {
     async fetch(request, env, ctx) {
       const path = new URL(request.url).pathname;
       const origin = request.headers.get('origin');
+      if (path === '/' && request.method === 'GET') return Response.redirect(ORIGIN + '/contact.html', 302);
+      if (path === '/mcp' && request.method === 'POST') return mcp(request, env);
       if (path === '/health' && request.method === 'GET') return reply({ ok: true });
       if (path === '/ops/retry' && request.method === 'POST') {
         if (!await authorized(request, env)) return reply({ success: false }, 401);
@@ -233,3 +270,4 @@ export function createWorker({ send = (...args) => fetch(...args), now = () => D
 }
 
 export default createWorker();
+

@@ -1092,22 +1092,16 @@
               Fields marked with an asterisk are required.
             </p>
 
+            <noscript><p>Please email <a href="mailto:arijasadmaths@gmail.com">arijasadmaths@gmail.com</a> to make an enquiry.</p><style>#enquiry-form-fields { display:none; }</style></noscript>
             <form
               id="enquiry-form-fields"
-              action="https://formsubmit.co/arijasadmaths@gmail.com"
+              action="#enquiry-form"
               method="POST"
               accept-charset="UTF-8"
-              data-enquiry-endpoint="https://formsubmit.co/ajax/arijasadmaths@gmail.com"
-              data-enquiry-mode="legacy"
+              data-enquiry-endpoint="__VERIFIED_ENQUIRY_ENDPOINT__"
+              data-enquiry-mode="stored"
             >
-              <input type="hidden" name="_subject" value="New tuition enquiry from maths.arijasad.com">
               <input type="hidden" name="_next" value="https://maths.arijasad.com/thank-you.html">
-              <input type="hidden" name="_template" value="table">
-              <input
-                type="hidden"
-                name="_autoresponse"
-                value="Thank you for your tuition enquiry. I have received your message and will respond as soon as I can. Best wishes, Arij Asad"
-              >
               <div class="form-honeypot" aria-hidden="true">
                 <label for="website">Leave this field empty</label>
                 <input id="website" type="text" name="_honey" tabindex="-1" autocomplete="off">
@@ -1287,7 +1281,7 @@
               <div class="form-actions">
                 <button
                   class="button button-primary"
-                  type="submit"
+                  type="submit" disabled
                 >
                   Send enquiry
                 </button>
@@ -1310,7 +1304,7 @@
               ></div>
 
               <p class="form-note">
-                Your enquiry is sent through FormSubmit to Arij’s inbox. If the
+                Your enquiry is saved securely before Arij is notified by email. If the
                 student is under 18, a parent or guardian should submit the form.
                 Please do not include sensitive personal information. See the
                 <a href="privacy.html">privacy notice</a>.
@@ -1641,6 +1635,7 @@
     </div>
   </footer>
   <script src="site.js?v=20261109-advice" defer></script>
-  <script src="enquiry-form.js?v=20261202-resilience" defer></script>
+  <script src="enquiry-form.js?v=20261203-stored" defer></script>
 </body>
 </html>
+

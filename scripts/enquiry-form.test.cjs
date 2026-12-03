@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '..', 'enquiry-form.js'), 'utf8');
 
-function harness(fetch, mode = 'legacy', withAbort = true) {
+function harness(fetch, mode = 'legacy', withAbort = true, withCrypto = true) {
   const pendingKey = 'arij_maths_pending_enquiry_v2';
   const records = new Map();
   const listeners = new Map();
@@ -44,7 +44,7 @@ function harness(fetch, mode = 'legacy', withAbort = true) {
   });
   const window = { sessionStorage: { removeItem: key => records.delete(key) },
     location: { assign: url => redirects.push(url) },
-    crypto: { randomUUID: () => '12345678-1234-4234-8234-' + String(++uuid).padStart(12, '0') },
+    crypto: withCrypto ? { randomUUID: () => '12345678-1234-4234-8234-' + String(++uuid).padStart(12, '0') } : undefined,
     setTimeout(fn, ms) { assert.equal(ms, 15000); timers.set(++nextTimer, fn); return nextTimer; },
     clearTimeout(id) { timers.delete(id); } };
   if (fetch) window.fetch = (...args) => { calls.push(args); return fetch(...args); };
@@ -165,9 +165,21 @@ test('stored mode needs a matching saved receipt and reuses its ID on retry', as
   assert.equal(JSON.parse(h.calls[0][1].body).submission_id, JSON.parse(h.calls[1][1].body).submission_id);
 });
 
+test('stored mode offers direct email and blocks native submission when required APIs are unavailable', async () => {
+  for (const h of [harness(null, 'stored'), harness(async () => ok(), 'stored', true, false)]) {
+    assert.equal(h.submit.disabled, true);
+    assert.match(h.status.textContent, /direct email/);
+    const event = await h.send();
+    assert.equal(event.defaultPrevented, true);
+    assert.equal(h.calls.length, 0);
+    assert.equal(h.analyticsSubmits(), 0);
+  }
+});
+
 test('stored mode rejects a mismatched receipt and gives edited enquiries a new ID', async () => {
   const h = harness(async () => ok({ success: true, saved: true, id: 'wrong-id' }), 'stored');
   await h.send(); h.form.data.message = 'A different question'; await h.send();
   assert.equal(h.redirects.length, 0);
   assert.notEqual(JSON.parse(h.calls[0][1].body).submission_id, JSON.parse(h.calls[1][1].body).submission_id);
 });
+

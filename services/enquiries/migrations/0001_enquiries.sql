@@ -24,3 +24,4 @@ CREATE TABLE rate_limits (
   expires_at INTEGER NOT NULL
 );
 CREATE INDEX rate_limit_expiry ON rate_limits(expires_at);
+

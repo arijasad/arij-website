@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createWorker } from '../worker/index.js';
 
-const migration = readFileSync(new URL('../migrations/0001_enquiries.sql', import.meta.url), 'utf8');
+const migrationRoot = new URL('../drizzle/', import.meta.url);
+const migration = readdirSync(migrationRoot).filter(name => name.endsWith('.sql')).sort()
+  .map(name => readFileSync(new URL(name, migrationRoot), 'utf8')).join('\n');
 const origin = 'https://maths.arijasad.com';
 function valid() {
   return { submission_id: crypto.randomUUID(), name: 'Test parent', email: 'parent@example.org',
@@ -207,3 +209,30 @@ test('manual retry requires the secret and never returns enquiry contents', asyn
   const response = await h.worker.fetch(new Request('https://backend.example/ops/retry', { method: 'POST', headers: { Authorization: 'Bearer ' + h.env.OPS_TOKEN } }), h.env, h.ctx);
   assert.equal(response.status, 202); assert.deepEqual(await response.json(), { queued: true }); await h.drain();
 });
+
+test('MCP enquiry reads and retries require the authenticated owner', async () => {
+  const h = harness(); h.env.OWNER_EMAILS = 'owner@example.org';
+  await h.submit(); await h.drain();
+  async function call(name, headers = {}) {
+    const response = await h.worker.fetch(new Request('https://backend.example/mcp', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', ...headers },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: {} } })
+    }), h.env, h.ctx);
+    return response.json();
+  }
+  for (const headers of [{}, { 'oai-authenticated-user-email': 'owner@example.org' },
+    { 'oai-authenticated-user-id': 'other', 'oai-authenticated-user-email': 'stranger@example.org' }]) {
+    for (const name of ['list_enquiries', 'enquiry_health', 'retry_enquiry_alerts']) {
+      const result = await call(name, headers);
+      assert.equal(result.error.code, -32001);
+      assert.doesNotMatch(JSON.stringify(result), /Test parent|parent@example/);
+    }
+  }
+  const owner = { 'oai-authenticated-user-id': 'owner-id', 'oai-authenticated-user-email': 'owner@example.org' };
+  const list = await call('list_enquiries', owner);
+  assert.equal(JSON.parse(list.result.content[0].text)[0].details.email, 'parent@example.org');
+  const retry = await call('retry_enquiry_alerts', owner);
+  assert.equal(JSON.parse(retry.result.content[0].text).completed, true);
+  assert.equal(h.sends.length, 1);
+});
+

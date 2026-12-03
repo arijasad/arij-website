@@ -4,7 +4,11 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.js",
-    "check": "node --check worker/index.js"
+    "check": "node --check worker/index.js",
+    "build": "node scripts/build.mjs",
+    "db:generate": "drizzle-kit generate"
   },
-  "engines": { "node": ">=24" }
+  "engines": { "node": ">=24" },
+  "devDependencies": { "drizzle-orm": "0.45.2", "drizzle-kit": "0.31.10" }
 }
+
