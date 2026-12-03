@@ -1,0 +1,10 @@
+import { cpSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
+const manifest = JSON.parse(readFileSync('.openai/hosting.json', 'utf8'));
+if (manifest.project_id !== 'appgprj_6b10ae62c9e08191aa5f63f51ed9c96f' || manifest.d1 !== 'DB') throw new Error('Incorrect hosting configuration');
+rmSync('dist', { recursive: true, force: true });
+mkdirSync('dist/server', { recursive: true });
+mkdirSync('dist/.openai', { recursive: true });
+cpSync('worker/index.js', 'dist/server/index.js');
+cpSync('.openai/hosting.json', 'dist/.openai/hosting.json');
+cpSync('drizzle', 'dist/.openai/drizzle', { recursive: true });
+console.log('Built enquiry worker with database migrations.');
