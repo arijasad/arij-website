@@ -1,0 +1,10 @@
+{
+  "name": "arij-maths-enquiries",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check worker/index.js"
+  },
+  "engines": { "node": ">=24" }
+}
