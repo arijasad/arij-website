@@ -1,5 +1,11 @@
 {
   "exam": "aime",
+  "tuitionContext": {
+    "title": "Make progress on unfamiliar AIME problems.",
+    "description": "Individual tuition develops approaches to algebra, geometry, number theory and counting, using your attempts to identify what would help you move forward.",
+    "url": "maths-challenges.html",
+    "label": "Explore AIME tuition"
+  },
   "title": "AIME past papers, answers and worked solutions",
   "years": [
     {

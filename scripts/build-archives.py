@@ -25,6 +25,16 @@ def page_path(exam):
     return exam + '-paper-archive.html' if exam in ('tmua', 'esat') else exam + '-past-papers.html'
 
 
+def tuition_context(data, service, enquiry_label):
+    context = data.get('tuitionContext')
+    if not context:
+        return f'<p class="archive-help">Need help with a particular step? <a href="contact.html?service={service}#enquiry-form">Discuss {e(enquiry_label)} preparation</a>.</p>'
+    return (f'<aside class="tuition-context" aria-labelledby="tuition-context-title"><div>'
+            f'<h2 id="tuition-context-title">{e(context["title"])}</h2>'
+            f'<p>{e(context["description"])}</p></div>'
+            f'<a class="tuition-context-link" href="{e(context["url"])}">{e(context["label"])}</a></aside>')
+
+
 def score_heading(exam, overall_raw=False):
     if exam == 'mat':
         return 'Historical averages /100'
@@ -369,6 +379,7 @@ def render(data):
   <link rel="icon" href="/favicon.ico?v=dd9f0d4a0c" sizes="16x16 32x32 48x48 64x64">
   <link rel="stylesheet" href="site.css?v=challenges-20260910">
   <link rel="stylesheet" href="archive.css?v={css_version}">
+  {'<link rel="stylesheet" href="teaching-examples.css?v=20261209">' if data.get('tuitionContext') else ''}
   <meta name="theme-color" content="#111111">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{e(title)}">
@@ -388,7 +399,7 @@ def render(data):
     <div class="container">
 {nav}
       {notes_html}
-      <p class="archive-help">Need help with a particular step? <a href="contact.html?service={service}#enquiry-form">Discuss {e(enquiry_label)} preparation</a>.</p>
+      {tuition_context(data, service, enquiry_label)}
       {filter_controls()}
       {jumps_html}
       {advice_html}

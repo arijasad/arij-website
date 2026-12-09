@@ -1,5 +1,11 @@
 {
   "exam": "smc",
+  "tuitionContext": {
+    "title": "Build a wider problem-solving toolkit.",
+    "description": "Work on unfamiliar challenge questions through discussion, carefully chosen hints and follow-up problems. Preparation can focus on SMC or longer-term mathematical development.",
+    "url": "maths-challenges.html",
+    "label": "Explore SMC tuition"
+  },
   "title": "Senior Mathematical Challenge",
   "years": [
     {

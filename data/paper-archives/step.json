@@ -1,5 +1,11 @@
 {
   "exam": "step",
+  "tuitionContext": {
+    "title": "Make more of your STEP practice.",
+    "description": "If you can follow a solution but struggle to find the next step yourself, tuition can focus on that gap. See how I use discussion, hints and feedback on written solutions.",
+    "url": "step.html#teaching-example",
+    "label": "See how STEP tuition works"
+  },
   "pageTitle": "STEP Past Papers, Worked Solutions & Grade Boundaries | Arij Asad",
   "description": "Find STEP 2 and STEP 3 papers, worked solutions, examiner reports and grade boundaries by year, alongside the historical STEP 1 archive.",
   "intro": "Choose a year, open the paper and work through the solutions alongside its grade boundaries. Explore STEP 2 and STEP 3, the historical STEP 1 archive and free preparation resources.",

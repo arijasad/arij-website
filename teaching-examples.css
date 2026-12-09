@@ -1,0 +1,36 @@
+/* Teaching examples and contextual tuition links. */
+.teaching-example { background: #eee8dc; }
+.teaching-example .section-heading { max-width: 780px; }
+.teaching-example .example-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 24px; align-items: start; }
+.example-problem, .example-approach { padding: clamp(22px, 3vw, 36px); border: 1px solid #d4c8b4; border-radius: 16px; background: #fff; min-width: 0; }
+.example-approach { background: #111; color: #fff; }
+.example-problem h3, .example-approach h3 { margin: 0 0 16px; font: 600 clamp(24px, 2.5vw, 30px)/1.2 Georgia, serif; }
+.example-approach h3 { color: #ead9b6; }
+.example-problem p, .example-approach p { margin: 0 0 16px; font-size: 1rem; }
+.example-label { color: #72531c; font-weight: 700; font-size: .875rem !important; }
+.example-equation { margin: 22px 0 !important; font: 400 clamp(22px, 3vw, 32px)/1.5 Georgia, serif !important; color: #111; overflow-wrap: anywhere; }
+.example-problem details { border-top: 1px solid #e3dccf; margin: 0; padding: 0; border-radius: 0; background: none; }
+.example-problem summary { padding: 16px 0; cursor: pointer; font-size: 1rem; font-weight: 700; color: #382b16; }
+.example-problem details > :not(summary) { margin: 0 0 16px; }
+.example-problem summary:focus-visible, .tuition-context a:focus-visible, .preparation-routes a:focus-visible { outline: 3px solid #72531c; outline-offset: 4px; }
+.example-approach .example-feedback { border-left: 3px solid #ead9b6; padding-left: 18px; color: #f7f5f0; }
+.example-approach a { color: #ead9b6; text-underline-offset: 4px; }
+.example-next { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 24px; }
+.example-next a:not(.button) { color: #634614; font-weight: 700; text-underline-offset: 4px; }
+.tuition-context { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 24px 0; padding: 22px 26px; border: 1px solid #cbb995; border-left: 4px solid #72531c; border-radius: 10px; background: #fff; }
+.tuition-context h2 { margin: 0 0 6px; font: 600 1.5rem/1.25 Georgia, serif; letter-spacing: -.4px; }
+.tuition-context p { margin: 0; max-width: 730px; color: #514a40; font-size: 1rem; }
+.tuition-context .tuition-context-link { flex-shrink: 0; color: #634614; font-size: 1rem; font-weight: 750; text-underline-offset: 4px; }
+.preparation-routes { background: #fff; border-top: 1px solid #e3dccf; border-bottom: 1px solid #e3dccf; }
+.preparation-routes .preparation-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.preparation-routes article { border-top: 2px solid #72531c; padding: 22px 0 0; min-width: 0; }
+.preparation-routes h3 { font: 600 1.5rem/1.25 Georgia, serif; margin: 0 0 12px; }
+.preparation-routes p { font-size: 1rem; margin: 0 0 18px; color: #514a40; }
+.preparation-routes a { font-size: 1rem; font-weight: 750; color: #634614; text-underline-offset: 4px; }
+@media(max-width: 760px) {
+ .teaching-example .example-layout, .preparation-routes .preparation-grid { grid-template-columns: minmax(0, 1fr); }
+ .tuition-context { flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px; }
+ .tuition-context .tuition-context-link { flex-shrink: 1; }
+ .example-next { align-items: stretch; flex-direction: column; }
+}
+@media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -1,5 +1,11 @@
 {
   "exam": "tmua",
+  "tuitionContext": {
+    "title": "Understand what your mistakes are telling you.",
+    "description": "A paper score is a starting point. Individual tuition looks at the reasoning behind errors, inefficient methods and decisions under time pressure.",
+    "url": "tmua.html#teaching-example",
+    "label": "See how TMUA tuition works"
+  },
   "title": "TMUA",
   "pageTitle": "TMUA Past Papers, Worked Solutions & Community Mocks | Arij Asad",
   "description": "Free TMUA official past papers, worked solutions, attributed community mocks, online simulators and topic worksheets, including Oxford, Warwick and Daniel J. Smith resources.",

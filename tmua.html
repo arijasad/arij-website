@@ -1050,6 +1050,7 @@
   <meta name="twitter:image" content="https://maths.arijasad.com/assets/social-preview.jpg">
   <link rel="stylesheet" href="/paper-navigation.css?v=20261118-both">
   <link rel="stylesheet" href="/site-layout.css?v=20261118-format">
+  <link rel="stylesheet" href="teaching-examples.css?v=20261209">
 </head>
 
 <body>
@@ -1119,8 +1120,8 @@
             </p>
 
             <div class="hero-buttons">
-              <a class="button button-primary" href="#preparation">
-                How tuition works
+              <a class="button button-primary" href="#teaching-example">
+                Try a TMUA teaching example
               </a>
 
               <a class="button button-secondary" href="contact.html?service=TMUA%20preparation#enquiry-form">
@@ -1192,6 +1193,37 @@
             Apply familiar mathematics when the problem itself looks unfamiliar.
           </p>
         </div>
+      </div>
+    </section>
+
+    <section class="section teaching-example" id="teaching-example" aria-labelledby="tmua-example-title">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">A glimpse inside a lesson</div>
+          <h2 id="tmua-example-title">Find the reason behind a wrong answer.</h2>
+          <p>A mistake can reveal a missing idea, a condition that went unchecked, or a sound method used at the wrong moment. I ask students to explain their thinking before deciding what to work on next.</p>
+        </div>
+        <div class="example-layout">
+          <article class="example-problem">
+            <p class="example-label">Original warm-up problem, not an official TMUA question</p>
+            <h3>When is squaring a safe next step?</h3>
+            <p>Find all real values of <var>x</var> for which</p>
+            <p class="example-equation">√(<var>x</var> + 1) &gt; <var>x</var> − 1.</p>
+            <p>Before doing any algebra, consider the sign of each side.</p>
+            <details><summary>A first hint</summary><p>For which values of <var>x</var> is the square root defined? Within that domain, when is the right-hand side negative?</p></details>
+            <details><summary>Check a tempting approach</summary><p>Squaring straight away gives <var>x</var> + 1 &gt; (<var>x</var> − 1)<sup>2</sup>, which leads to 0 &lt; <var>x</var> &lt; 3. But try <var>x</var> = 0 in the original inequality. Why has that method lost a valid solution?</p></details>
+            <details><summary>Reasoning and a follow-up</summary><p>The domain is <var>x</var> ≥ −1. If −1 ≤ <var>x</var> &lt; 1, the left-hand side is non-negative and the right-hand side is negative, so the original inequality holds.</p><p>If <var>x</var> ≥ 1, both sides are non-negative and squaring is reversible. We obtain <var>x</var>(<var>x</var> − 3) &lt; 0, which in this case gives 1 ≤ <var>x</var> &lt; 3.</p><p>Combining the cases, the answer is −1 ≤ <var>x</var> &lt; 3. Check both endpoints in the original inequality.</p><p>Follow-up: what changes if the inequality is √(<var>x</var> + 1) &lt; <var>x</var> − 1? Explain why the right-hand side must now be positive before you square. The resulting solution is <var>x</var> &gt; 3.</p></details>
+          </article>
+          <aside class="example-approach">
+            <h3>What the discussion reveals</h3>
+            <p>If the student knows the algebra but misses a range of values, more algebra drills may not address the difficulty. We need to examine when an operation preserves the original statement.</p>
+            <p>I would use a carefully chosen test value, ask them to explain the contradiction, then change the problem to check whether they can apply the idea independently.</p>
+            <p class="example-label" style="color:#ead9b6">Illustrative feedback</p>
+            <p class="example-feedback">“Your algebra is correct after squaring. The gap is the earlier decision: which cases allow you to square, and which can you settle from the signs alone?”</p>
+            <p>Accuracy and efficient reasoning develop together when the underlying decision is clear.</p>
+          </aside>
+        </div>
+        <div class="example-next"><a class="button button-primary" href="contact.html?service=TMUA%20preparation#enquiry-form">Discuss your TMUA preparation</a><a href="tmua-paper-archive.html">Explore free TMUA practice</a></div>
       </div>
     </section>
 

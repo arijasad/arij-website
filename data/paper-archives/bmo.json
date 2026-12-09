@@ -1,5 +1,11 @@
 {
   "exam": "bmo",
+  "tuitionContext": {
+    "title": "Turn a promising idea into a convincing proof.",
+    "description": "BMO tuition focuses on choosing useful approaches, explaining why they work and writing complete arguments, with hints tailored to the point where you are stuck.",
+    "url": "maths-challenges.html",
+    "label": "Explore BMO tuition"
+  },
   "title": "British Mathematical Olympiad: BMO 1 & BMO 2",
   "years": [
     {
