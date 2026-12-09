@@ -263,3 +263,31 @@ test('resource visits are retained only after consent and the latest allowed res
   next.choose('reject');
   assert.equal(next.session.has(sourceKey), false);
 });
+
+test('interview guide attribution survives the service page and counts a confirmed enquiry once', () => {
+  for (const path of ['/cambridge-college-maths-interviews.html', '/oxford-maths-interview-guide.html', '/engineering-interview-guide.html']) {
+    const resource = browser({ consent: 'accepted', form: false, url: 'https://maths.arijasad.com' + path + '?private=excluded' });
+    assert.equal(JSON.parse(resource.session.get(sourceKey)).path, path);
+    resource.resourceLink.click();
+    assert.equal(resource.events('resource_enquiry_click').length, 1, path);
+    assert.equal(resource.events('resource_enquiry_click')[0][2].resource_source, path);
+    const tuition = browser({ session: resource.session, local: resource.local, form: false, url: 'https://maths.arijasad.com/interviews.html' });
+    const { returned } = submitAndReturn({ session: tuition.session, local: tuition.local });
+    assert.equal(returned.events('generate_lead').length, 1, path);
+    assert.equal(returned.events('generate_lead')[0][2].resource_source, path);
+    assert.equal(JSON.stringify(returned.commands()).includes('private'), false);
+    const reload = browser({ session: returned.session, local: returned.local, url: returned.window.location.href });
+    assert.equal(reload.events('generate_lead').length, 0, path);
+  }
+});
+
+test('interview guides do not retain attribution or record clicks without analytics consent', () => {
+  for (const consent of [undefined, 'rejected']) {
+    for (const path of ['/cambridge-college-maths-interviews.html', '/oxford-maths-interview-guide.html', '/engineering-interview-guide.html']) {
+      const b = browser({ consent, form: false, url: 'https://maths.arijasad.com' + path });
+      b.resourceLink.click();
+      assert.equal(b.session.has(sourceKey), false, path);
+      assert.equal(b.events('resource_enquiry_click').length, 0, path);
+    }
+  }
+});

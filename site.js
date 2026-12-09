@@ -70,7 +70,9 @@ if (serviceSelect) {
     "/geometry-and-trigonometry.html", "/calculus-and-graph-sketches.html", "/sequences-and-series.html",
     "/tmua-study-plan.html", "/tmua-logic-proof.html", "/strong-step-solution.html",
     "/when-to-start-step.html", "/cambridge-maths-interview-guide.html",
-    "/cambridge-interview-problems.html", "/algebra-to-tmua-diagnostic.html",
+    "/cambridge-interview-problems.html", "/cambridge-college-maths-interviews.html",
+    "/oxford-maths-interview-guide.html", "/engineering-interview-guide.html",
+    "/algebra-to-tmua-diagnostic.html",
     "/teaching-practice-sequences.html", "/negation-and-contrapositive.html",
     "/bmo1-preparation.html", "/teacher-resources.html"
   ]);
