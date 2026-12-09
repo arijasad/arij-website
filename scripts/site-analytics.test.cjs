@@ -34,6 +34,14 @@ function browser(options = {}) {
     };
   }
   const next = element(); next.value = nextUrl;
+  const service = element('select');
+  const contactHtml = readFileSync(join(__dirname, '..', 'contact.html'), 'utf8');
+  const optionsHtml = contactHtml.match(/<select\s[^>]*id="service"[\s\S]*?<\/select>/)[0];
+  service.options = [...optionsHtml.matchAll(/<option\b([^>]*)>([\s\S]*?)<\/option>/g)].map((match) => {
+    const textContent = match[2].trim();
+    const valueAttribute = match[1].match(/value="([^"]*)"/);
+    return { textContent, value: valueAttribute ? valueAttribute[1] : textContent };
+  });
   const honey = element(); honey.value = options.honey || '';
   const form = element('form');
   form.checkValidity = () => options.valid !== false;
@@ -49,6 +57,7 @@ function browser(options = {}) {
     head: { appendChild: (item) => children.push(item) }, createElement: element,
     addEventListener: (type, fn) => documentListeners.set(type, fn),
     querySelector(selector) {
+      if (selector === '#service') return service;
       if (selector === '#enquiry-form-fields') return options.form === false ? null : form;
       if (selector === '[data-enquiry-heading]') return heading;
       if (selector === '[data-enquiry-message]') return message;
@@ -72,7 +81,7 @@ function browser(options = {}) {
   class ClockDate extends Date { constructor(...args) { super(...(args.length ? args : [clock])); } static now() { return clock; } }
   vm.runInNewContext(code, { window, document, URL, URLSearchParams, Date: ClockDate, Uint8Array, navigator: {} });
   return {
-    window, session, local, document, heading, message, next, resourceLink, mailLink,
+    window, session, local, document, heading, message, next, resourceLink, mailLink, service,
     events: (name) => (window.dataLayer || []).map((args) => [...args]).filter((args) => args[0] === 'event' && args[1] === name),
     commands: () => (window.dataLayer || []).map((args) => [...args]),
     scripts: () => children.filter((item) => item.dataset.arijAnalytics),
@@ -87,6 +96,33 @@ function submitAndReturn(options = {}, returnOptions = {}) {
   const returned = browser({ session: source.session, local: source.local, url: source.next.value, ...returnOptions });
   return { source, returned };
 }
+
+test('school tuition links preselect the existing accepted enquiry categories', () => {
+  for (const [file, expected] of [
+    ['gcse-maths.html', ['Other mathematics support']],
+    ['a-level-further-maths.html', ['A Level Mathematics', 'Further Mathematics']]
+  ]) {
+    const html = readFileSync(join(__dirname, '..', file), 'utf8');
+    const links = [...html.matchAll(/href="(contact\.html\?service=[^"]+)"/g)].map(match => match[1]);
+    const observed = new Set();
+    for (const href of links) {
+      const url = new URL(href, 'https://maths.arijasad.com/');
+      const b = browser({ url: url.href });
+      assert.equal(b.service.value, url.searchParams.get('service'));
+      assert.ok(expected.includes(b.service.value));
+      observed.add(b.service.value);
+    }
+    assert.deepEqual([...observed].sort(), expected.sort());
+  }
+  const b = browser({ url: 'https://maths.arijasad.com/contact.html?service=Other%20mathematics%20support' });
+  assert.match(b.service.options.find(option => option.value === b.service.value).textContent, /GCSE/);
+});
+
+test('unknown or absent service parameters leave the choice empty', () => {
+  for (const query of ['', '?service=unrecognised']) {
+    assert.equal(browser({ url: 'https://maths.arijasad.com/contact.html' + query }).service.value, '');
+  }
+});
 
 test('analytics loads only after a positive consent choice', () => {
   const b = browser(); assert.equal(b.scripts().length, 0);

@@ -36,7 +36,7 @@ const serviceSelect = document.querySelector("#service");
 if (serviceSelect) {
   const requestedService = new URLSearchParams(window.location.search).get("service");
   const matchingOption = Array.from(serviceSelect.options).find(
-    (option) => option.textContent.trim() === requestedService
+    (option) => option.textContent.trim() === requestedService || option.value === requestedService
   );
 
   if (matchingOption) {

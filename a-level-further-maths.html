@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>A Level &amp; Further Maths Tutor Online | Arij Asad</title>
+
+  <meta
+    name="description"
+    content="One-to-one online A Level and Further Maths tuition with Cambridge graduate Arij Asad. Build understanding, prepare for exams and develop problem-solving skills."
+  >
+
+  <meta name="theme-color" content="#111111">
+
+  <link
+    rel="canonical"
+    href="https://maths.arijasad.com/a-level-further-maths.html"
+  >
+
+  <style>
+    :root {
+      --black: #111111;
+      --charcoal: #1b1b1b;
+      --cream: #f7f5f0;
+      --white: #ffffff;
+      --gold: #72531c;
+      --gold-light: #ead9b6;
+      --text: #1c1c1c;
+      --muted: #656565;
+      --border: #e3dccf;
+      --shadow: 0 18px 50px rgba(20, 20, 20, 0.08);
+      --radius: 22px;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--text);
+      font-family:
+        Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--max-width));
+      margin: 0 auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 20px;
+      z-index: 9999;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .skip-link:focus {
+      top: 20px;
+    }
+
+    /* Navigation */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(180, 138, 60, 0.18);
+      background: rgba(247, 245, 240, 0.95);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .brand {
+      color: var(--black);
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: #333333;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--gold);
+    }
+
+    .nav-home {
+      color: #73551d !important;
+    }
+
+    .nav-contact {
+      padding: 10px 17px;
+      border-radius: 999px;
+      background: var(--black);
+      color: var(--white) !important;
+    }
+
+    .nav-contact:hover {
+      background: var(--gold);
+      color: #fff !important;
+    }
+
+    .menu-button {
+      display: none;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--white);
+      color: var(--black);
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    /* General */
+
+    section {
+      scroll-margin-top: 95px;
+    }
+
+    .section {
+      padding: 95px 0;
+    }
+
+    .section-white {
+      background: var(--white);
+    }
+
+    .section-dark {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 21px;
+      color: #6f511b;
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .section-dark .eyebrow {
+      color: var(--gold-light);
+    }
+
+    .section-heading {
+      max-width: 790px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading.center {
+      margin-right: auto;
+      margin-left: auto;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      color: var(--black);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 5vw, 54px);
+      font-weight: 600;
+      letter-spacing: -1.7px;
+      line-height: 1.08;
+    }
+
+    .section-dark .section-heading h2 {
+      color: var(--white);
+    }
+
+    .section-heading p {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .section-dark .section-heading p {
+      color: #bdbdbd;
+    }
+
+    /* Hero */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 105px 0 90px;
+      background:
+        radial-gradient(
+          circle at 86% 18%,
+          rgba(180, 138, 60, 0.21),
+          transparent 29%
+        ),
+        radial-gradient(
+          circle at 8% 90%,
+          rgba(180, 138, 60, 0.10),
+          transparent 26%
+        ),
+        var(--cream);
+    }
+
+    .hero::before {
+      content: "π";
+      position: absolute;
+      top: 15px;
+      right: 7%;
+      color: rgba(180, 138, 60, 0.07);
+      font-family: Georgia, serif;
+      font-size: clamp(210px, 30vw, 410px);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .breadcrumb {
+      position: relative;
+      margin-bottom: 27px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .breadcrumb a {
+      color: #72531c;
+      text-decoration: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(290px, 0.8fr);
+      gap: 70px;
+      align-items: center;
+    }
+
+    h1 {
+      max-width: 800px;
+      margin: 0;
+      color: var(--black);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(52px, 8vw, 88px);
+      font-weight: 600;
+      letter-spacing: -3.5px;
+      line-height: 0.97;
+    }
+
+    .hero-highlight {
+      color: var(--gold);
+    }
+
+    .hero-copy {
+      max-width: 750px;
+      margin: 28px 0 0;
+      color: #4d4d4d;
+      font-size: clamp(18px, 2vw, 21px);
+      line-height: 1.75;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 21px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      font-weight: 780;
+      text-align: center;
+      text-decoration: none;
+      transition:
+        transform 160ms ease,
+        background 160ms ease,
+        border-color 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .button-primary:hover {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .button-secondary {
+      border-color: #cfc7ba;
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--black);
+    }
+
+    .button-secondary:hover {
+      border-color: var(--gold);
+      background: var(--white);
+    }
+
+    .hero-panel {
+      padding: 32px;
+      border: 1px solid rgba(234, 217, 182, 0.5);
+      border-radius: var(--radius);
+      background: linear-gradient(150deg, #1d1d1d, #0d0d0d);
+      color: var(--white);
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.21);
+    }
+
+    .hero-panel-label {
+      margin: 0 0 9px;
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .hero-panel h2 {
+      margin: 0 0 21px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .hero-list {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero-list li {
+      position: relative;
+      padding: 15px 0 15px 25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+      color: #e4e4e4;
+      font-size: 15px;
+    }
+
+    .hero-list li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 8px;
+      transform: translateY(5px);
+    }
+
+    /* Service cards */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      min-height: 380px;
+      flex-direction: column;
+      padding: 33px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .service-card.featured {
+      border-color: rgba(180, 138, 60, 0.55);
+    }
+
+    .service-label {
+      margin-bottom: 15px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+    }
+
+    .service-card h3 {
+      margin: 0 0 11px;
+      color: var(--black);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 29px;
+      line-height: 1.15;
+    }
+
+    .service-card > p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .service-list {
+      display: grid;
+      gap: 9px;
+      margin: 23px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .service-list li {
+      position: relative;
+      padding-left: 23px;
+      color: #454545;
+      font-size: 15px;
+    }
+
+    .service-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 850;
+    }
+
+    .card-link {
+      margin-top: auto;
+      color: #72531c;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Tailored recommendations */
+
+    .specialist-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .specialist-quote {
+      padding: 36px;
+      border: 1px solid rgba(180, 138, 60, 0.5);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(
+          145deg,
+          rgba(180, 138, 60, 0.21),
+          rgba(255, 255, 255, 0.04)
+        );
+    }
+
+    .specialist-quote p {
+      margin: 0;
+      color: #ededed;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      line-height: 1.5;
+    }
+
+    .recommendation-points {
+      display: grid;
+      gap: 14px;
+    }
+
+    .recommendation-point {
+      padding: 20px;
+      border: 1px solid #353535;
+      border-radius: 14px;
+      background: #191919;
+    }
+
+    .recommendation-point strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold-light);
+    }
+
+    .recommendation-point p {
+      margin: 0;
+      color: #bebebe;
+      font-size: 15px;
+    }
+
+    /* Process */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 17px;
+    }
+
+    .process-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: var(--cream);
+    }
+
+    .process-number {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 19px;
+      border-radius: 50%;
+      background: var(--black);
+      color: var(--gold-light);
+      font-family: Georgia, serif;
+      font-weight: 700;
+    }
+
+    .process-card h3 {
+      margin: 0 0 10px;
+      color: var(--black);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+    }
+
+    .process-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Policies */
+
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .policy-card {
+      padding: 27px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: var(--white);
+    }
+
+    .policy-card h3 {
+      margin: 0 0 10px;
+      color: var(--black);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+    }
+
+    .policy-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* FAQ */
+
+    .faq-list {
+      max-width: 900px;
+      margin: 0 auto;
+      border-top: 1px solid var(--border);
+    }
+
+    details {
+      border-bottom: 1px solid var(--border);
+    }
+
+    summary {
+      position: relative;
+      padding: 24px 45px 24px 0;
+      color: var(--black);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      position: absolute;
+      top: 20px;
+      right: 5px;
+      color: var(--gold);
+      font-family: system-ui, sans-serif;
+      font-size: 26px;
+      font-weight: 400;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      max-width: 780px;
+      margin: -4px 0 24px;
+      color: var(--muted);
+    }
+
+    /* Contact */
+
+    .contact-box {
+      position: relative;
+      overflow: hidden;
+      padding: 62px;
+      border: 1px solid rgba(180, 138, 60, 0.65);
+      border-radius: 28px;
+      background: linear-gradient(135deg, #1d1d1d, #0b0b0b);
+      color: var(--white);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.18);
+    }
+
+    .contact-box::after {
+      content: "π";
+      position: absolute;
+      right: 32px;
+      bottom: -95px;
+      color: rgba(234, 217, 182, 0.07);
+      font-family: Georgia, serif;
+      font-size: 270px;
+      line-height: 1;
+    }
+
+    .contact-content {
+      position: relative;
+      z-index: 2;
+      max-width: 770px;
+    }
+
+    .contact-box h2 {
+      margin: 0;
+      color: var(--white);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 5vw, 57px);
+      font-weight: 600;
+      letter-spacing: -1.7px;
+      line-height: 1.08;
+    }
+
+    .contact-box p {
+      max-width: 690px;
+      margin: 20px 0 0;
+      color: #cecece;
+      font-size: 18px;
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 30px;
+    }
+
+    .contact-email {
+      background: var(--gold-light);
+      color: var(--black);
+    }
+
+    .contact-email:hover {
+      background: var(--white);
+    }
+
+    .contact-secondary {
+      border-color: #555555;
+      background: transparent;
+      color: var(--white);
+    }
+
+    .contact-secondary:hover {
+      border-color: var(--gold);
+      background: #202020;
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 38px 0;
+      border-top: 1px solid #2b2b2b;
+      background: var(--black);
+      color: #bdbdbd;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .footer-brand {
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: #bdbdbd;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-light);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 950px) {
+      .hero-grid,
+      .specialist-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 80px;
+      }
+
+      .hero-panel {
+        max-width: 680px;
+      }
+
+      .process-grid,
+      .policy-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: min(calc(100% - 28px), var(--max-width));
+      }
+
+      .nav {
+        min-height: 68px;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        right: 14px;
+        left: 14px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        padding: 13px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--white);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 11px 12px;
+        border-radius: 8px;
+      }
+
+      .nav-contact {
+        margin-top: 5px;
+        text-align: center;
+      }
+
+      h1 {
+        letter-spacing: -2.5px;
+      }
+
+      .hero-buttons,
+      .contact-buttons {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .services-grid,
+      .process-grid,
+      .policy-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .contact-box {
+        padding: 40px 25px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .hero-panel,
+      .service-card,
+      .specialist-quote {
+        padding: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+  <link rel="icon" href="/favicon.ico?v=dd9f0d4a0c" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/plume-favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/plume-favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="site.css?v=advice-20261109">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A Level &amp; Further Maths Tutor Online | Arij Asad">
+  <meta property="og:description" content="One-to-one online A Level and Further Maths tuition with Cambridge graduate Arij Asad. Build understanding, prepare for exams and develop problem-solving skills.">
+  <meta property="og:url" content="https://maths.arijasad.com/a-level-further-maths.html">
+  <meta property="og:image" content="https://maths.arijasad.com/assets/classroom-teaching.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://maths.arijasad.com/assets/classroom-teaching.webp">
+  <link rel="stylesheet" href="/paper-navigation.css?v=20261118-both">
+  <link rel="stylesheet" href="/site-layout.css?v=20261118-format">
+<link rel="stylesheet" href="teaching-examples.css?v=20261209">
+<link rel="stylesheet" href="school-tuition.css?v=20261209">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://maths.arijasad.com/a-level-further-maths.html#page", "url": "https://maths.arijasad.com/a-level-further-maths.html", "name": "A Level & Further Maths Tutor Online | Arij Asad", "description": "One-to-one online A Level and Further Maths tuition with Cambridge graduate Arij Asad. Build understanding, prepare for exams and develop problem-solving skills.", "dateModified": "2026-12-09", "mainEntity": {"@id": "https://maths.arijasad.com/a-level-further-maths.html#service"}}, {"@type": "Service", "@id": "https://maths.arijasad.com/a-level-further-maths.html#service", "name": "A Level and Further Maths tuition", "serviceType": "One-to-one online mathematics tuition", "url": "https://maths.arijasad.com/a-level-further-maths.html", "description": "One-to-one online A Level and Further Maths tuition with Cambridge graduate Arij Asad. Build understanding, prepare for exams and develop problem-solving skills.", "provider": {"@type": "Person", "@id": "https://maths.arijasad.com/about.html#arij-asad", "name": "Arij Asad", "url": "https://maths.arijasad.com/about.html"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://maths.arijasad.com/"}, {"@type": "ListItem", "position": 2, "name": "Tuition", "item": "https://maths.arijasad.com/tuition.html"}, {"@type": "ListItem", "position": 3, "name": "A Level and Further Maths tuition", "item": "https://maths.arijasad.com/a-level-further-maths.html"}]}]}</script>
+</head>
+
+<body class="school-tuition">
+  <a class="skip-link" href="#main-content">
+    Skip to main content
+  </a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/">
+        Arij Asad <span>Maths</span>
+      </a>
+
+      <button
+        class="menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="main-navigation"
+      >
+        Menu
+      </button>
+
+<nav
+  class="nav-links"
+  id="main-navigation"
+  aria-label="Main navigation"
+><a href="/">Home</a><a href="about.html">About</a><a href="tuition.html">Tuition</a><a href="/student-stories.html">Student story</a><a href="/advice.html">UCAS Advice</a><a href="tmua.html">TMUA</a><a href="interviews.html">Interviews</a><a href="step.html">STEP</a><a href="university-maths.html">University</a><a href="maths-challenges.html">Challenges</a><a href="resources.html">Resources</a><a href="zh.html">中文</a><a class="nav-contact" href="contact.html">Contact</a></nav>
+    </div>
+  </header>
+  <!-- Shared past-paper navigation -->
+  <nav class="interview-quick-nav" aria-label="Interview preparation">
+    <div class="interview-quick-nav__links"><a href="/interviews.html" class="interview-quick-nav__primary">Mock interviews</a><a href="/cambridge-college-maths-interviews.html">Cambridge interviews</a><a href="/oxford-maths-interview-guide.html">Oxford interviews</a><a href="/engineering-interview-guide.html">Engineering interviews</a></div>
+  </nav>
+  <nav class="paper-archive-bar" aria-label="Past paper archives">
+    <div class="paper-archive-bar__inner">
+      <span class="paper-archive-bar__label">Past paper archives</span>
+      <div class="paper-archive-bar__links"><a href="/tmua-paper-archive.html" aria-label="TMUA paper archive">TMUA</a><a href="/mat-past-papers.html" aria-label="MAT paper archive">MAT</a><a href="/step-past-papers.html" aria-label="STEP paper archive">STEP</a><a href="/esat-paper-archive.html" aria-label="ESAT paper archive">ESAT</a><a href="/jmc-past-papers.html" aria-label="JMC paper archive">JMC</a><a href="/imc-past-papers.html" aria-label="IMC paper archive">IMC</a><a href="/smc-past-papers.html" aria-label="SMC paper archive">SMC</a><a href="/amc10-past-papers.html" aria-label="AMC 10 paper archive">AMC 10</a><a href="/amc12-past-papers.html" aria-label="AMC 12 paper archive">AMC 12</a><a href="/aime-past-papers.html" aria-label="AIME paper archive">AIME</a><a href="/bmo-past-papers.html" aria-label="BMO paper archive">BMO</a></div>
+    </div>
+  </nav>
+  <!-- /Shared past-paper navigation -->
+
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="tuition.html">Tuition</a> / A Level &amp; Further Maths</nav>
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">One-to-one online maths tuition</div>
+            <h1>A Level &amp; <span class="hero-highlight">Further Maths tuition.</span></h1>
+            <p class="hero-copy">Understand the ideas, work through the difficult steps and become more confident with unfamiliar questions. Individual support with course content, exam preparation and mathematical extension.</p>
+            <div class="hero-buttons"><a class="button button-primary" href="contact.html?service=A%20Level%20Mathematics#enquiry-form">Discuss A Level tuition</a><a class="button button-secondary" href="#teaching-example">Try a teaching example</a></div>
+          </div>
+          <aside class="hero-panel">
+            <p class="hero-panel-label">Start with where you are</p><h2>Support throughout sixth form.</h2>
+            <ul class="hero-list"><li>Fill gaps in understanding</li><li>Build reliable exam technique</li><li>Connect topics across the course</li><li>Develop independent problem solving</li><li>Explore more demanding mathematics</li></ul>
+            <a class="school-panel-link" href="contact.html?service=Further%20Mathematics#enquiry-form">Ask about Further Maths tuition →</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="support">
+      <div class="container">
+        <div class="section-heading"><div class="eyebrow">The right starting point</div><h2>Make progress from your current level.</h2><p>You might be struggling with a topic, working towards a particular grade or looking for a greater challenge. We start by finding out what you can already do and where your reasoning becomes uncertain.</p></div>
+        <div class="school-grid">
+          <article class="school-card"><p class="service-label">Year 12</p><h3>Build secure foundations</h3><p>Strengthen algebra, functions, trigonometry and calculus as they appear in your course. Practise recognising which ideas to use when questions combine several topics.</p></article>
+          <article class="school-card"><p class="service-label">Year 13 and revision</p><h3>Turn knowledge into solutions</h3><p>Use written work and past-paper attempts to identify recurring difficulties. Develop accuracy, clear working and a more reliable approach to longer exam questions.</p></article>
+          <article class="school-card"><p class="service-label">Further Maths and extension</p><h3>Develop depth and independence</h3><p>Work through more abstract ideas, explain why methods work and try unfamiliar problems. For students considering admissions tests, this can also build a useful foundation for later preparation.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="topics">
+      <div class="container">
+        <div class="section-heading"><div class="eyebrow">Course support</div><h2>Connect techniques with understanding.</h2><p>Share your exam board, specification and any Further Maths options when you enquire, so I can confirm the fit and select appropriate work.</p></div>
+        <div class="school-topic-grid">
+          <article class="school-card"><h3>A Level Mathematics</h3><ul class="school-list"><li>Algebra, functions, graphs and trigonometry</li><li>Differentiation, integration and modelling</li><li>Probability, statistical distributions and hypothesis testing</li><li>Mechanics, forces and motion</li><li>Mixed questions, revision and exam technique</li></ul></article>
+          <article class="school-card"><h3>Further Mathematics</h3><ul class="school-list"><li>Complex numbers and their representations</li><li>Matrices, vectors and mathematical proof</li><li>Further calculus and differential equations</li><li>Links between algebraic and geometric approaches</li><li>Support with chosen options, agreed before booking</li></ul></article>
+        </div>
+        <p class="school-note">Looking for dedicated admissions preparation? Explore <a href="tmua.html">TMUA tuition</a>, <a href="step.html">STEP tuition</a> or <a href="interviews.html">mathematics interviews</a>.</p>
+      </div>
+    </section>
+
+    <section class="section teaching-example" id="teaching-example" aria-labelledby="example-title">
+      <div class="container">
+        <div class="section-heading"><div class="eyebrow">A short teaching example</div><h2 id="example-title">What does a stationary point tell you?</h2><p>A familiar calculation can reveal an important gap in understanding. Try the question first, then open a hint when you need it.</p></div>
+        <div class="example-layout">
+          <article class="example-problem"><p class="example-label">Original illustrative A Level problem</p><h3>Is this a turning point?</h3><p class="example-equation">f(x) = x³ − 3x² + 3x</p><p>Find the stationary point. Is it a local maximum, a local minimum, or neither? Explain your reasoning.</p>
+            <details><summary>Hint 1: find the zero gradient</summary><p>Differentiate, then factorise: f′(x) = 3x² − 6x + 3 = 3(x − 1)². Where is this zero?</p></details>
+            <details><summary>Hint 2: check what happens on either side</summary><p>The stationary point is (1, 1). Look at the sign of f′(x) just below and just above x = 1. Does the gradient change from positive to negative, or vice versa?</p></details>
+            <details><summary>Open the reasoning</summary><p>For x ≠ 1, 3(x − 1)² is positive. The function is increasing on both sides of x = 1, so the point is neither a local maximum nor a local minimum.</p><p>Writing f(x) = (x − 1)³ + 1 also shows the shape: a translated cubic with a stationary point of inflection at (1, 1). A zero first derivative alone does not establish a turning point.</p></details>
+            <details><summary>A follow-up problem</summary><p>Compare g(x) = (x − 1)⁴ + 1. It has a stationary point at the same coordinates. What happens to the sign of g′(x) on either side, and what does that tell you?</p><p>Check after trying: g′(x) = 4(x − 1)³ changes from negative to positive, so (1, 1) is a minimum.</p></details>
+          </article>
+          <aside class="example-approach"><h3>How I would use this in a lesson</h3><p>If differentiating is straightforward but classifying the point is difficult, the next step is to explore the meaning of the derivative.</p><p>I would ask the student to predict the shape, justify the signs and compare a related example. The amount of support depends on where they get stuck.</p><p class="example-feedback">The aim is to recognise when a method applies and explain the conclusion, as well as carry out the calculation accurately.</p><p>This is an illustrative teaching example, not a real student's feedback or an official exam question.</p></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="lessons">
+      <div class="container">
+        <div class="section-heading"><div class="eyebrow">How lessons work</div><h2>A discussion around your thinking.</h2><p>Bring a topic or a question that has been causing difficulty. We use your attempt to find a useful starting point.</p></div>
+        <ol class="school-steps"><li><h3>Find the obstacle</h3><p>Talk through your approach and locate the first step you cannot justify or complete.</p></li><li><h3>Work through the idea</h3><p>Use questions, carefully judged hints and clear explanations to develop the reasoning together.</p></li><li><h3>Try it independently</h3><p>Apply the idea to a related problem, then agree useful practice to revisit between sessions.</p></li></ol>
+        <p class="school-note"><a href="about.html">Read more about my teaching and experience →</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="resources">
+      <div class="container school-resource-row"><div><div class="eyebrow">Free practice</div><h2>Keep working between lessons.</h2><p>The Edexcel companions organise textbook solutions and original practice. The topic guides offer worked examples in algebra, graphs, calculus and other core ideas.</p></div><div class="school-resource-links"><a href="edexcel-textbook-companions.html">Edexcel textbook companions →</a><a href="maths-topic-practice.html">Worked topic guides →</a></div></div>
+    </section>
+
+    <section class="section section-white" id="faq">
+      <div class="container"><div class="section-heading"><div class="eyebrow">Practical questions</div><h2>Before you enquire.</h2></div><div class="faq-list">
+        <details><summary>Is tuition only for students aiming for an A*?</summary><p>No. Sessions can focus on rebuilding understanding, working towards your target grade or extending beyond the syllabus. The starting point is your current work and the support you need.</p></details>
+        <details><summary>Can I study Further Maths without preparing for an admissions test?</summary><p>Yes. Further Maths tuition can focus entirely on your school course. TMUA, STEP and interview preparation are separate options if they are relevant to your plans.</p></details>
+        <details><summary>Do I need regular weekly lessons?</summary><p>Regular or occasional sessions may be appropriate. Tell me your goals and timetable, and I will recommend a structure and confirm availability.</p></details>
+        <details><summary>What should I send with an enquiry?</summary><p>Include your year group, exam board, topics or options, current difficulties and goals. An example of a question you found difficult can help identify a starting point.</p></details>
+        <details><summary>How much does tuition cost?</summary><p>Fees and the proposed session structure are confirmed before booking. Please use the enquiry form to discuss your requirements and current availability.</p></details>
+      </div></div>
+    </section>
+
+    <section class="section" id="contact"><div class="container"><div class="contact-box"><div class="contact-content"><div class="eyebrow">Your next step</div><h2>Tell me what you would like help with.</h2><p>Include your year group, course, current difficulties and what you would like to work towards. I will reply with availability, fees and a suggested approach.</p><div class="contact-buttons"><a class="button contact-email" href="contact.html?service=A%20Level%20Mathematics#enquiry-form">Enquire about A Level Maths</a><a class="button contact-secondary" href="contact.html?service=Further%20Mathematics#enquiry-form">Enquire about Further Maths</a></div></div></div></div></section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <div class="footer-brand">Arij Asad Maths</div>
+        <div>Specialist online mathematics tuition</div>
+      </div>
+
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="gcse-maths.html">GCSE</a>
+        <a href="a-level-further-maths.html">A Level &amp; Further Maths</a>
+        <a href="tuition.html">All tuition</a>
+        <a href="interviews.html">Interviews</a>
+        <a href="mailto:arijasadmaths@gmail.com">Contact</a>
+      
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <button class="cookie-settings-link" type="button" data-cookie-settings>Cookie settings</button>
+      </div>
+
+      <div>
+        © 2026 Arij Asad Maths
+      </div>
+    </div>
+  </footer>
+  <script src="site.js?v=20261209-school" defer></script>
+</body>
+</html>

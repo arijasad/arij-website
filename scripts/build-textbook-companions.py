@@ -38,7 +38,7 @@ def slug(book): return SLUGS.get(book['id'],book['id'])
 def filename(book): return 'edexcel-'+slug(book)+'.html'
 
 def page(path,title,description,content,hub=False):
- schema={'@context':'https://schema.org','@type':'CollectionPage','name':title,'description':description,'url':ORIGIN+path,'dateModified':'2026-10-27','author':{'@type':'Person','name':'Arij Asad','url':ORIGIN+'about.html'}}
+ schema={'@context':'https://schema.org','@type':'CollectionPage','name':title,'description':description,'url':ORIGIN+path,'dateModified':'2026-12-09','author':{'@type':'Person','name':'Arij Asad','url':ORIGIN+'about.html'}}
  return install_archive_navigation(f'''<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{e(title)} | Arij Asad</title><meta name="description" content="{e(description)}"><link rel="canonical" href="{ORIGIN+path}">
@@ -50,7 +50,7 @@ def page(path,title,description,content,hub=False):
 <body class="resource-page topic-page textbook-page"><a class="skip-link" href="#main-content">Skip to main content</a>{HEADER}<main id="main-content">{content}</main>{FOOTER}<script src="site.js?v=20261027-1" defer></script><script src="textbook-companions.js" defer></script></body></html>''',path)
 
 def tuition():
- return '<aside class="topic-tuition"><div><h2>Specialist tuition and guided practice</h2><p>Bring a question you could not finish. We will work out where the difficulty starts, use a hint to move the idea forward, then try a related problem.</p></div><a class="resource-button" href="contact.html#enquiry-form">Discuss maths tuition</a></aside>'
+ return '<aside class="topic-tuition"><div><h2>A Level and Further Maths tuition</h2><p>Bring a question you could not finish. We will work out where the difficulty starts, use a hint to move the idea forward, then try a related problem.</p></div><a class="resource-button" href="a-level-further-maths.html">Explore individual maths tuition</a></aside>'
 
 def resource_links(resources):
  return '<div class="exercise-links">'+''.join(f'<a href="{e(quote(r["url"],safe=":/%?=&+#"))}" class="{"mixed" if r["type"] != "exercise" else "exercise"}" aria-label="{e(r["label"])} worked solutions (PDF)">{e(r["label"])}<span class="sr-only"> worked solutions (PDF)</span></a>' for r in resources)+'</div>'

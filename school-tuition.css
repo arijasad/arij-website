@@ -1,0 +1,30 @@
+/* Shared presentation for GCSE and sixth-form tuition pages. */
+.school-tuition .hero-grid { gap: 48px; grid-template-columns: minmax(0, 1.3fr) minmax(280px, .8fr); }
+.school-tuition main#main-content h1 { font-size: clamp(42px, 5.2vw, 66px); }
+.school-credential { margin: 20px 0 0; font-size: 15px; color: #514a40; }
+.school-panel-link { display: inline-block; margin-top: 22px; color: #ead9b6; font-weight: 700; text-underline-offset: 4px; }
+.school-grid, .school-topic-grid, .school-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.school-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.school-card { padding: 28px; background: #fff; border: 1px solid #e3dccf; border-radius: 16px; min-width: 0; }
+.section-white .school-card { background: #f7f5f0; }
+.school-card h3, .school-steps h3 { font: 600 28px/1.2 Georgia, serif; margin: 0 0 14px; }
+.school-card p, .school-steps p { margin: 0; color: #514a40; }
+.school-card .service-label { margin: 0 0 14px; color: #72531c; }
+.school-list { padding-left: 21px; margin: 0; color: #514a40; }
+.school-list li + li { margin-top: 10px; }
+.school-note { margin: 24px 0 0; color: #514a40; }
+.school-note a, .school-resource-links a { color: #634614; font-weight: 700; text-underline-offset: 4px; }
+.school-steps { list-style: none; padding: 0; margin: 0; counter-reset: lesson; }
+.school-steps li { border-top: 2px solid #72531c; padding-top: 22px; counter-increment: lesson; }
+.school-steps li::before { content: '0' counter(lesson); display: block; color: #72531c; font-size: 14px; font-weight: 750; margin-bottom: 14px; }
+.school-resource-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.school-resource-row h2 { font: 600 clamp(32px, 4vw, 42px)/1.15 Georgia, serif; margin: 0 0 18px; }
+.school-resource-row p { color: #514a40; margin: 0; }
+.school-resource-links { display: flex; flex-direction: column; gap: 10px; }
+.school-resource-links a { display: block; padding: 16px 0; border-bottom: 1px solid #cbb995; }
+.school-tuition .hero-list { margin-bottom: 0; }
+.school-tuition .example-problem details p { line-height: 1.7; }
+.school-tuition .contact-box .eyebrow { color: #ead9b6; }
+@media(max-width: 1000px) { .school-tuition .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; } }
+@media(max-width: 760px) { .school-grid, .school-topic-grid, .school-steps, .school-resource-row { grid-template-columns: minmax(0, 1fr); gap: 22px; } .school-card { padding: 24px; } }
+@media(max-width: 620px) { .school-tuition main#main-content h1 { font-size: 42px; } }
