@@ -1166,23 +1166,27 @@ body:not(.resource-page) .nav-links {
 .university-page { font-size: 1rem; }
 .university-page .eyebrow { font-size: .875rem; }
 .university-page section[id] { scroll-margin-top: 100px; }
-.university-page h1 { font-size: clamp(44px, 6vw, 80px); line-height: 1.06; font-weight: 600; }
+.university-page main#main-content h1 { font-size: clamp(44px, 5.45vw, 70px); margin-bottom: 20px; }
 .university-page h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.12; font-weight: 600; }
 .university-page .resource-section { padding: 72px 0; }
-.university-page .resource-hero { padding: 52px 0; }
+.university-page main#main-content > .resource-hero { padding: clamp(28px, 3.2vw, 40px) 0 clamp(32px, 4vw, 48px); }
+/* The introduction and subjects share a background and a single gap. */
+.university-page main#main-content > .resource-hero + .resource-section { padding-top: 0; }
 .university-page .resource-hero::after { content: none; }
-.uni-hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, .8fr); gap: 58px; align-items: center; }
+.uni-hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 52px); align-items: center; }
+.uni-hero-grid .eyebrow { margin-bottom: 16px; }
 .university-page .resource-lede { color: #444; font-size: 1.2rem; line-height: 1.75; }
 .uni-actions { display: flex; flex-wrap: wrap; gap: 13px; margin: 28px 0 0; }
 .university-page .resource-button { min-height: 52px; border: 1px solid #111; border-radius: 11px; }
 .university-page .resource-button:hover { border-color: #72531c; }
 .university-page .uni-secondary { background: #fff; color: #111 !important; border-color: #cfc7ba; }
 .university-page .uni-secondary:hover { background: #ead9b6; color: #111 !important; }
-.uni-overview { position: relative; padding: 34px; background: linear-gradient(145deg, #1d1d1d, #0d0d0d); color: #d0d0d0; border: 1px solid #806b46; border-radius: 22px; box-shadow: 0 24px 54px #0002; }
-.university-page .uni-overview h2 { margin: 0 0 22px; color: #ead9b6; font-size: 1.9rem; }
+.uni-overview { position: relative; padding: clamp(22px, 2.25vw, 28px); line-height: 1.5; background: linear-gradient(145deg, #1d1d1d, #0d0d0d); color: #d0d0d0; border: 1px solid #806b46; border-radius: 22px; box-shadow: 0 12px 32px #0002; }
+.university-page .uni-overview h2 { margin: 0 0 14px; color: #ead9b6; font-size: clamp(1.625rem, 2.3vw, 1.875rem); text-wrap: balance; }
 .uni-overview ul { list-style: none; margin: 0; padding: 0; }
-.uni-overview li { padding: 16px 0; border-top: 1px solid #454039; }
-.uni-overview strong { display: block; color: #fff; margin-bottom: 4px; }
+.uni-overview li { padding: 11px 0; border-top: 1px solid #454039; }
+.uni-overview li:last-child { padding-bottom: 0; }
+.uni-overview strong { display: block; color: #fff; margin-bottom: 2px; }
 .uni-heading { max-width: 790px; margin-bottom: 32px; }
 .uni-heading h2 { margin: 0 0 18px; }
 .uni-heading p { color: #565656; margin: 0; }
@@ -1218,17 +1222,23 @@ body:not(.resource-page) .nav-links {
 .university-page .resource-cta .resource-button:hover { background: #fff; border-color: #fff; }
 .university-page :focus-visible { outline: 3px solid #72531c; outline-offset: 4px; }
 .university-page .uni-dark :focus-visible, .university-page .uni-overview :focus-visible, .university-page .resource-cta :focus-visible, .university-page footer :focus-visible { outline-color: #ead9b6; }
+@media (max-width: 1040px) {
+  .uni-actions a { flex-grow: 1; padding-inline: 14px; }
+}
 @media (max-width: 900px) {
-  .uni-hero-grid, .uni-experience { grid-template-columns: 1fr; gap: 34px; }
+  .uni-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .uni-experience { grid-template-columns: 1fr; gap: 34px; }
   .uni-subjects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .uni-process { grid-template-columns: 1fr; gap: 26px; }
   .university-page .resource-section { padding: 48px 0; }
-  .university-page .resource-hero { padding: 36px 0; }
   .university-page .resource-cta { grid-template-columns: 1fr; padding: 32px 26px; }
 }
 @media (max-width: 560px) {
+  .university-page main#main-content h1 { font-size: clamp(32px, 9.6vw, 44px); margin-bottom: 16px; }
+  .university-page .resource-lede { font-size: 1.125rem; line-height: 1.6; }
+  .uni-actions { margin-top: 22px; }
   .uni-subjects { grid-template-columns: 1fr; }
-  .uni-overview, .uni-subject { padding: 25px; }
+  .uni-subject { padding: 25px; }
   .uni-actions a { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
